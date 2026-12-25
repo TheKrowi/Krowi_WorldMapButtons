@@ -64,7 +64,7 @@ Test through Krowi_AchievementFilter, not with `Deploy.ps1` from this repo: that
 1. Commit the change on this repo's branch.
 2. In a Krowi_AchievementFilter worktree (`New-Worktree.ps1`), point the submodule at it: `git -C Libs\Krowi_WorldMapButtons fetch "E:\World of Warcraft Addon Development\Krowi_Libraries\Krowi_WorldMapButtons" <branch>`, then `git -C Libs\Krowi_WorldMapButtons checkout FETCH_HEAD`.
 3. Run its headless suite: `& "E:\World of Warcraft Addon Development\Krowi_ClaudeKit\tools\lua51\lua.exe" ".claude\tools\headless\run-tests.lua" "$PWD" worldmap`.
-4. Deploy that worktree (Retail, then `-Client Classic`), ask Krowi to `/reload`, open the map, switch maps, maximize and minimize it, toggle Krowi_AchievementFilter's world map button option, then run `Read-GameErrors.ps1` from it. Other addons' copies are installed too, so check that the new minor is the one loaded: `/dump LibStub.minors["Krowi_WorldMapButtons-1.4"]`.
+4. Deploy that worktree (Retail, then `-Client Classic`), `/reload` with the kit's `Send-GameInput.ps1`, open the map, switch maps, maximize and minimize it, toggle Krowi_AchievementFilter's world map button option, then run `Read-GameErrors.ps1` from it. Other addons' copies are installed too, so check that the new minor is the one loaded: `/dump LibStub.minors["Krowi_WorldMapButtons-1.4"]`.
 5. Put the submodule pointer back before anything is committed there; the bump goes into Krowi_AchievementFilter's own PR after the release.
 
 No Krowi addon loads the library on Forever or Era: only RareScanner (minor 11) is installed on `_classic_beta_`, and Era has no consumer installed.
